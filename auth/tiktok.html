@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected — SyreSir</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head><body><main>
+<h1>Syre<span>Sir</span></h1>
+<p id="msg" class="muted">Finishing sign-in…</p>
+<p><code id="code" style="word-break:break-all;color:#e3b341"></code></p>
+<button id="copy" style="display:none;background:#e3b341;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer">Copy code</button>
+<script>
+const p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+const m=document.getElementById('msg');
+if(c){m.textContent='Signed in. Copy this code and paste it where you were asked for it.';document.getElementById('code').textContent=c;const b=document.getElementById('copy');b.style.display='inline-block';b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent='Copied');}
+else if(e){m.textContent='Sign-in was not completed: '+(p.get('error_description')||e);}
+else{m.textContent='Nothing to finish here.';}
+</script></main></body></html>
