@@ -1,2 +1,3 @@
-# syresir.github.io
-SyreSir website
+# SyreSir website
+
+Homepage, privacy policy and terms for SyreSir.
